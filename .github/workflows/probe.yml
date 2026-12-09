@@ -1,0 +1,22 @@
+name: ghcr probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: push a scratch tag into the existing package
+        run: |
+          set -eux
+          mkdir -p ctx
+          printf 'FROM scratch\n' > ctx/Dockerfile
+          docker build -t ghcr.io/zcc09/infinidysk-next:permprobe ctx
+          docker push ghcr.io/zcc09/infinidysk-next:permprobe
