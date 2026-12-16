@@ -98,7 +98,6 @@ def main() -> None:
           r"(/// [^\n]*)\nconst CONCURRENCY: usize = \d+;",
           r"\1\n"
           "const CONCURRENCY: usize = 16;\n"
-          "const CONCURRENCY: usize = 16;\n"
           "/// [`CONCURRENCY`], overridable per host with `INFD_IMPORT_CONCURRENCY` (1-256).\n"
           "/// Named outside the `INFINIDYSK__*` namespace, which the settings loader rejects.\n"
           "static IMPORT_CONCURRENCY: LazyLock<usize> = LazyLock::new(|| {\n"
