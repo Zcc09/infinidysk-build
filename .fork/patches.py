@@ -95,8 +95,9 @@ def main() -> None:
 
     # --- concurrency: make the per-import request cap tunable per host -------------
     apply(root, IMPORT_RS, "concurrency-const",
-          r"/// Requests in flight per import, across all its steps\.\nconst CONCURRENCY: usize = \d+;",
-          "/// Requests in flight per import, across all its steps.\n"
+          r"(/// [^\n]*)\nconst CONCURRENCY: usize = \d+;",
+          r"\1\n"
+          "const CONCURRENCY: usize = 16;\n"
           "const CONCURRENCY: usize = 16;\n"
           "/// [`CONCURRENCY`], overridable per host with `INFD_IMPORT_CONCURRENCY` (1-256).\n"
           "/// Named outside the `INFINIDYSK__*` namespace, which the settings loader rejects.\n"
